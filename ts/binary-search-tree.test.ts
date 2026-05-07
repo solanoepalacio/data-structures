@@ -1,4 +1,4 @@
-import { describe, it, beforeEach } from 'node:test';
+import { describe, it, beforeEach } from 'vitest';
 import assert from 'node:assert/strict';
 
 import { BinarySearchTree } from './binary-search-tree.ts';
@@ -10,7 +10,7 @@ describe('BinarySearchTree', () => {
     tree = new BinarySearchTree<number>();
   });
 
-  describe.only('empty tree', () => {
+  describe('empty tree', () => {
     it('has size 0', () => {
       assert.equal(tree.size(), 0);
     });
@@ -157,55 +157,55 @@ describe('BinarySearchTree', () => {
       assert.deepEqual(tree.inOrder(), [20, 40, 50, 60, 70, 80, 90]);
     });
 
-//     it('removes the root', () => {
-//       assert.equal(tree.remove(50), true);
-//       assert.equal(tree.has(50), false);
-//       assert.equal(tree.size(), 7);
-//       assert.deepEqual(tree.inOrder(), [20, 30, 40, 60, 70, 80, 90]);
-//       // remaining values still reachable
-//       for (const v of [20, 30, 40, 60, 70, 80, 90]) {
-//         assert.equal(tree.has(v), true, `expected has(${v}) to be true after root removal`);
-//       }
-//     });
+    it('removes the root', () => {
+      assert.equal(tree.remove(50), true);
+      assert.equal(tree.has(50), false);
+      assert.equal(tree.size(), 7);
+      assert.deepEqual(tree.inOrder(), [20, 30, 40, 60, 70, 80, 90]);
+      // remaining values still reachable
+      for (const v of [20, 30, 40, 60, 70, 80, 90]) {
+        assert.equal(tree.has(v), true, `expected has(${v}) to be true after root removal`);
+      }
+    });
 
-//     it('can remove every node down to empty', () => {
-//       const values = [50, 30, 70, 20, 40, 60, 80, 90];
-//       for (const v of values) {
-//         assert.equal(tree.remove(v), true, `expected remove(${v}) to succeed`);
-//       }
-//       assert.equal(tree.size(), 0);
-//       assert.deepEqual(tree.inOrder(), []);
-//       assert.equal(tree.min(), undefined);
-//       assert.equal(tree.max(), undefined);
-//     });
+    it('can remove every node down to empty', () => {
+      const values = [50, 30, 70, 20, 40, 60, 80, 90];
+      for (const v of values) {
+        assert.equal(tree.remove(v), true, `expected remove(${v}) to succeed`);
+      }
+      assert.equal(tree.size(), 0);
+      assert.deepEqual(tree.inOrder(), []);
+      assert.equal(tree.min(), undefined);
+      assert.equal(tree.max(), undefined);
+    });
 
-//     it('removing the only node empties the tree', () => {
-//       const t = new BinarySearchTree<number>();
-//       t.insert(7);
-//       assert.equal(t.remove(7), true);
-//       assert.equal(t.size(), 0);
-//       assert.equal(t.has(7), false);
-//       assert.deepEqual(t.inOrder(), []);
-//     });
+    it('removing the only node empties the tree', () => {
+      const t = new BinarySearchTree<number>();
+      t.insert(7);
+      assert.equal(t.remove(7), true);
+      assert.equal(t.size(), 0);
+      assert.equal(t.has(7), false);
+      assert.deepEqual(t.inOrder(), []);
+    });
   });
 
-//   describe('mixed operations', () => {
-//     it('keeps invariants across interleaved inserts and removes', () => {
-//       tree.insert(10);
-//       tree.insert(5);
-//       tree.insert(15);
-//       assert.deepEqual(tree.inOrder(), [5, 10, 15]);
+  describe('mixed operations', () => {
+    it('keeps invariants across interleaved inserts and removes', () => {
+      tree.insert(10);
+      tree.insert(5);
+      tree.insert(15);
+      assert.deepEqual(tree.inOrder(), [5, 10, 15]);
 
-//       tree.remove(10);
-//       assert.deepEqual(tree.inOrder(), [5, 15]);
-//       assert.equal(tree.has(10), false);
+      tree.remove(10);
+      assert.deepEqual(tree.inOrder(), [5, 15]);
+      assert.equal(tree.has(10), false);
 
-//       tree.insert(12);
-//       tree.insert(3);
-//       assert.deepEqual(tree.inOrder(), [3, 5, 12, 15]);
-//       assert.equal(tree.size(), 4);
-//       assert.equal(tree.min(), 3);
-//       assert.equal(tree.max(), 15);
-//     });
-//   });
+      tree.insert(12);
+      tree.insert(3);
+      assert.deepEqual(tree.inOrder(), [3, 5, 12, 15]);
+      assert.equal(tree.size(), 4);
+      assert.equal(tree.min(), 3);
+      assert.equal(tree.max(), 15);
+    });
+  });
 });
