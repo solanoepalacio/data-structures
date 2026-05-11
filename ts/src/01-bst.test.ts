@@ -1,7 +1,7 @@
 import { describe, it, beforeEach } from 'vitest';
 import assert from 'node:assert/strict';
 
-import { BinarySearchTree } from './binary-search-tree.ts';
+import { BinarySearchTree } from './01-bst.ts';
 
 describe('BinarySearchTree', () => {
   let tree: BinarySearchTree<number>;
